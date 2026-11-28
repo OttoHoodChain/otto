@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OTTO — he holds. · $OTTR on Robinhood Chain</title>
+  <meta name="description" content="OTTO is an otter who found a rock shaped like a green candle and never let go. $OTTR launches Sunday Nov 29, 14:00 UTC on Robinhood Chain via Pons.">
+  <meta name="theme-color" content="#0B3A47">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OTTO — he holds. · $OTTR on Robinhood Chain">
+  <meta property="og:description" content="OTTO is an otter who found a rock shaped like a green candle and never let go. $OTTR launches Sunday Nov 29, 14:00 UTC on Robinhood Chain via Pons.">
+  <meta property="og:image" content="banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Otto_HoodChain">
+  <meta name="twitter:image" content="banner.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo-mark.png">
+  <link rel="apple-touch-icon" href="logo-mark.png">
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS
+       ========================================================= */
+    :root {
+      --brown: #7A5234;
+      --cream: #F3E2C7;
+      --teal:  #104E5E;
+      --deep:  #0B3A47;
+      --green: #00C805;
+
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --shadow: 0 10px 30px rgba(11, 58, 71, 0.55), 0 2px 6px rgba(11, 58, 71, 0.4);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --maxw: 880px;
+    }
+
+    /* =========================================================
+       BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--cream);
+      background-color: var(--deep);
+      /* Subtle CSS-only background detail: soft glow + faint bubbles */
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(16, 78, 94, 0.95), transparent 70%),
+        radial-gradient(circle at 12% 22%, rgba(243, 226, 199, 0.06) 0 6px, transparent 7px),
+        radial-gradient(circle at 86% 14%, rgba(243, 226, 199, 0.05) 0 10px, transparent 11px),
+        radial-gradient(circle at 78% 48%, rgba(243, 226, 199, 0.05) 0 5px, transparent 6px),
+        radial-gradient(circle at 8% 68%, rgba(243, 226, 199, 0.05) 0 9px, transparent 10px),
+        radial-gradient(circle at 92% 82%, rgba(243, 226, 199, 0.04) 0 7px, transparent 8px),
+        radial-gradient(circle at 30% 92%, rgba(243, 226, 199, 0.04) 0 4px, transparent 5px);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: var(--cream); }
+
+    :focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section { padding: 40px 0; }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.75rem, 5vw, 2.4rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    p { margin: 0 0 16px; }
+
+    .card {
+      background: var(--teal);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .list li {
+      position: relative;
+      padding: 10px 0 10px 28px;
+      border-bottom: 1px solid rgba(243, 226, 199, 0.12);
+    }
+    .list li:last-child { border-bottom: 0; }
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 1.05em;
+      width: 10px;
+      height: 10px;
+      border-radius: 40% 60% 55% 45%;
+      background: var(--green);
+    }
+
+    /* =========================================================
+       BUTTONS
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-green {
+      background: var(--green);
+      color: var(--deep);
+      box-shadow: 0 6px 18px rgba(0, 200, 5, 0.25);
+    }
+    .btn-green:hover { box-shadow: 0 8px 24px rgba(0, 200, 5, 0.4); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border-color: rgba(243, 226, 199, 0.55);
+    }
+    .btn-outline:hover {
+      border-color: var(--cream);
+      background: rgba(243, 226, 199, 0.08);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       1. HERO
+       ========================================================= */
+    .hero {
+      padding: 56px 0 32px;
+      text-align: center;
+    }
+    .hero-logo {
+      width: min(62vw, 260px);
+      height: min(62vw, 260px);
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid var(--teal);
+      box-shadow: var(--shadow), 0 0 0 10px rgba(16, 78, 94, 0.45);
+      animation: bob 4.5s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50%      { transform: translateY(-10px) rotate(1deg); }
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(4rem, 20vw, 8rem);
+      line-height: 0.95;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .tagline {
+      margin: 10px 0 6px;
+      font-size: clamp(1.35rem, 5vw, 1.75rem);
+      font-style: italic;
+    }
+    .subline {
+      margin: 0 0 28px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    /* =========================================================
+       2. THE OTTER
+       ========================================================= */
+    .otter .closing {
+      margin: 24px 0 0;
+      font-size: clamp(1.25rem, 4.5vw, 1.6rem);
+      font-weight: 800;
+      color: var(--cream);
+      padding-left: 16px;
+      border-left: 5px solid var(--green);
+    }
+
+    /* =========================================================
+       3. MINI-GAME: HOLD THE ROCK
+       ========================================================= */
+    .game { text-align: center; }
+    .game h2 { letter-spacing: 0.02em; }
+    .game .instruction { margin-bottom: 26px; }
+
+    .rock {
+      position: relative;
+      display: block;
+      width: min(72vw, 240px);
+      height: min(72vw, 240px);
+      min-width: 200px;
+      min-height: 200px;
+      margin: 70px auto 22px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--deep);
+      cursor: pointer;
+      font: inherit;
+      /* Annoyance prevention */
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .rock:focus-visible { outline-offset: 8px; border-radius: 30px; }
+
+    .rock-shape {
+      position: absolute;
+      inset: 0;
+      background: var(--green);
+      border-radius: 46% 54% 50% 50% / 56% 48% 52% 44%;
+      box-shadow:
+        inset -14px -18px 0 rgba(11, 58, 71, 0.18),
+        inset 10px 12px 0 rgba(243, 226, 199, 0.18),
+        0 12px 26px rgba(11, 58, 71, 0.5);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .rock-logo {
+      position: absolute;
+      left: 50%;
+      top: -62px;
+      width: 120px;
+      height: 120px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--teal);
+      box-shadow: 0 6px 16px rgba(11, 58, 71, 0.45);
+      pointer-events: none;
+      transition: transform 0.18s ease;
+    }
+    .rock-hint {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 26%;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .rock.is-holding .rock-shape {
+      transform: scale(1.07);
+      box-shadow:
+        inset -14px -18px 0 rgba(11, 58, 71, 0.18),
+        inset 10px 12px 0 rgba(243, 226, 199, 0.25),
+        0 0 0 8px rgba(0, 200, 5, 0.25),
+        0 0 48px 10px rgba(0, 200, 5, 0.55);
+    }
+    .rock.is-holding .rock-logo { transform: translateX(-50%) translateY(-4px) scale(1.04); }
+    .rock.is-holding .rock-hint,
+    .rock.is-done .rock-hint { opacity: 0; }
+    .rock.is-done { cursor: default; }
+    .rock.is-done .rock-shape { opacity: 0.55; }
+
+    .timer {
+      font-family: var(--mono);
+      font-size: clamp(2.4rem, 11vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1;
+      margin: 4px 0 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-unit { font-size: 0.45em; opacity: 0.7; margin-left: 4px; }
+    .best { margin: 0; opacity: 0.85; }
+    .best span { font-family: var(--mono); font-weight: 700; }
+
+    .result {
+      margin: 24px auto 0;
+      max-width: 420px;
+      padding: 24px 20px;
+      border-radius: var(--radius-md);
+      background: var(--deep);
+      box-shadow: inset 0 0 0 2px rgba(243, 226, 199, 0.1);
+    }
+    .result[hidden] { display: none; }
+    .result-time {
+      font-family: var(--mono);
+      font-size: clamp(2.8rem, 14vw, 4rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+    }
+    .result-rank {
+      margin: 12px 0 4px;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .result-best {
+      margin: 0 0 4px;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .result-best[hidden] { display: none; }
+    .result .btn-row { margin-top: 18px; }
+
+    /* =========================================================
+       4. THE LAUNCH
+       ========================================================= */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 0 0 24px;
+    }
+    .cd-unit {
+      background: var(--deep);
+      border-radius: var(--radius-md);
+      padding: 14px 4px 10px;
+      text-align: center;
+    }
+    .cd-num {
+      display: block;
+      font-family: var(--mono);
+      font-size: clamp(1.6rem, 8vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .live-msg {
+      margin: 0 0 24px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--deep);
+      font-size: clamp(1.25rem, 5vw, 1.6rem);
+      font-weight: 800;
+      text-align: center;
+      color: var(--green);
+    }
+    .live-msg[hidden], .countdown[hidden] { display: none; }
+
+    .contract {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--deep);
+    }
+    .contract-pending { margin: 0; font-weight: 600; }
+    .contract-label { margin: 0 0 10px; font-weight: 700; }
+    .contract-box {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      margin: 0 0 12px;
+      border-radius: 12px;
+      background: var(--teal);
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      word-break: break-all;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+    .contract-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =========================================================
+       5. STAY SAFE
+       ========================================================= */
+    .safe .card { border: 2px solid rgba(122, 82, 52, 0.9); }
+
+    /* =========================================================
+       6. FOOTER
+       ========================================================= */
+    .site-footer {
+      padding: 40px 0 56px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    .site-footer p { opacity: 0.85; max-width: 560px; margin: 0 auto 14px; }
+    .footer-links a {
+      font-weight: 700;
+      text-decoration: none;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .footer-links a:hover { color: var(--green); }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+    @media (min-width: 640px) {
+      section { padding: 56px 0; }
+      .card { padding: 40px; }
+      .btn-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: none;
+      }
+      .countdown { gap: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-logo { animation: none; }
+      .btn, .rock-shape, .rock-logo { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       1. HERO
+       ========================================================= -->
+  <header class="hero">
+    <div class="wrap">
+      <img class="hero-logo" src="logo-mark.png" alt="OTTO the otter holding his green candle-shaped rock" width="260" height="260">
+      <h1>OTTO</h1>
+      <p class="tagline">he holds.</p>
+      <p class="subline">$OTTR · Robinhood Chain · via Pons</p>
+      <div class="btn-row">
+        <a class="btn btn-green" href="https://x.com/Otto_HoodChain" target="_blank" rel="noopener noreferrer">Follow on X</a>
+        <a class="btn btn-outline" href="https://github.com/OttoHoodChain/otto" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-outline" href="#launch">Launch — Sun Nov 29, 14:00 UTC</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         2. THE OTTER
+         ========================================================= -->
+    <section class="otter" id="otter" aria-labelledby="otter-title">
+      <div class="wrap">
+        <h2 id="otter-title">The otter</h2>
+        <p>Real otters keep one favorite rock for their entire life, tucked in a pocket of skin under the arm. They also hold hands while they sleep, so the current can't drift them apart.</p>
+        <p>OTTO found a rock shaped like a green candle. He has never let go of it — not because of what it's worth, but because letting go is not in his nature.</p>
+        <p class="closing"><em>Otters hold hands. Otto holds.</em></p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. MINI-GAME: HOLD THE ROCK
+         ========================================================= -->
+    <section class="game" id="game" aria-labelledby="game-title">
+      <div class="wrap">
+        <div class="card">
+          <h2 id="game-title">HOLD THE ROCK</h2>
+          <p class="instruction">Press and hold the rock. Let go, and you drift. How long can you hold?</p>
+
+          <button type="button" class="rock" id="rock" aria-describedby="game-timer">
+            <span class="rock-shape" aria-hidden="true"></span>
+            <img class="rock-logo" src="logo-mark.png" alt="OTTO the otter" width="120" height="120" draggable="false">
+            <span class="rock-hint" id="rock-hint">press and hold</span>
+          </button>
+
+          <div class="timer" id="game-timer" role="timer" aria-live="off"><span id="timer-value">0.00</span><span class="timer-unit">s</span></div>
+          <p class="best">Your longest hold: <span id="best-value">0.00</span> s</p>
+
+          <div class="result" id="result" hidden aria-live="polite">
+            <div class="result-time"><span id="result-time">0.00</span><span class="timer-unit">s</span></div>
+            <p class="result-rank" id="result-rank"></p>
+            <p class="result-best" id="result-best" hidden>New personal best.</p>
+            <div class="btn-row">
+              <a class="btn btn-green" id="share-btn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Share on X</a>
+              <button type="button" class="btn btn-outline" id="again-btn">Hold again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. THE LAUNCH
+         ========================================================= -->
+    <section class="launch" id="launch" aria-labelledby="launch-title">
+      <div class="wrap">
+        <div class="card">
+          <h2 id="launch-title">The launch</h2>
+
+          <div class="countdown" id="countdown" aria-live="off">
+            <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-label">days</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">hours</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">minutes</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">seconds</span></div>
+          </div>
+          <p class="live-msg" id="live-msg" hidden>OTTO is live. The rock stays.</p>
+
+          <ul class="list">
+            <li>Sunday, November 29, 2026 — 14:00 UTC (09:00 EST)</li>
+            <li>Launched on Pons (Robinhood Chain), paired with ETH. Bonding curve first; when the curve fills, $OTTR graduates to a Uniswap v4 pool with liquidity locked permanently.</li>
+            <li>Supply: 1,000,000,000 $OTTR (Pons V2 standard)</li>
+            <li>Creator tax: 0%</li>
+            <li>No presale. No private round. No insiders.</li>
+            <li>Snipe-tax exempt wallets: only the launcher and the fee wallet — nobody else.</li>
+            <li>How creator fees will be used is announced before launch and reported in public after.</li>
+          </ul>
+
+          <div class="contract" id="contract"><!-- filled by script --></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. STAY SAFE
+         ========================================================= -->
+    <section class="safe" id="safe" aria-labelledby="safe-title">
+      <div class="wrap">
+        <div class="card">
+          <h2 id="safe-title">Stay safe</h2>
+          <ul class="list">
+            <li>The contract address will ONLY ever be posted by @Otto_HoodChain on X, pinned, at launch time.</li>
+            <li>Any $OTTR contract you see before that moment is fake.</li>
+            <li>Never trust a contract address from a reply, a DM, or a screenshot.</li>
+            <li>OTTO never promises profit. A meme is a meme; only spend what you can afford to lose.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       6. FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>OTTO is an original character and a memecoin with no intrinsic value. Not financial advice. The rock stays.</p>
+      <nav class="footer-links" aria-label="Official links">
+        <a href="https://x.com/Otto_HoodChain" target="_blank" rel="noopener noreferrer">X</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/OttoHoodChain/otto" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       CONFIG — fill in the contract address at launch, nothing else.
+       Leave empty ("") until @Otto_HoodChain pins it on X.
+       ========================================================= */
+    const CONTRACT_ADDRESS = "";
+
+    (function () {
+      "use strict";
+
+      const LAUNCH_TIME = Date.parse("2026-11-29T14:00:00Z");
+      const BEST_KEY = "otto_best_hold";
+
+      /* ---------- helpers ---------- */
+      const $ = (id) => document.getElementById(id);
+      const pad2 = (n) => String(n).padStart(2, "0");
+
+      const storage = {
+        get(key) {
+          try { return window.localStorage.getItem(key); } catch (e) { return null; }
+        },
+        set(key, value) {
+          try { window.localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ }
+        }
+      };
+
+      /* =========================================================
+         3. MINI-GAME: HOLD THE ROCK
+         ========================================================= */
+      const rock = $("rock");
+      const timerValue = $("timer-value");
+      const bestValue = $("best-value");
+      const result = $("result");
+      const resultTime = $("result-time");
+      const resultRank = $("result-rank");
+      const resultBest = $("result-best");
+      const shareBtn = $("share-btn");
+      const againBtn = $("again-btn");
+
+      // state: "idle" | "holding" | "done"
+      let state = "idle";
+      let startTime = 0;
+      let rafId = 0;
+      let activePointerId = null;
+
+      let best = parseFloat(storage.get(BEST_KEY));
+      if (!isFinite(best) || best < 0) best = 0;
+      bestValue.textContent = best.toFixed(2);
+
+      function rankFor(seconds) {
+        if (seconds < 3) return "drifter.";
+        if (seconds < 10) return "paper paws.";
+        if (seconds < 30) return "holder.";
+        if (seconds <= 60) return "otter hands.";
+        return "OTTO himself.";
+      }
+
+      function tick() {
+        const elapsed = (performance.now() - startTime) / 1000;
+        timerValue.textContent = elapsed.toFixed(2);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function startHold() {
+        if (state !== "idle") return;
+        state = "holding";
+        startTime = performance.now();
+        rock.classList.add("is-holding");
+        timerValue.textContent = "0.00";
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function endHold() {
+        if (state !== "holding") return;
+        const elapsed = (performance.now() - startTime) / 1000;
+        cancelAnimationFrame(rafId);
+        state = "done";
+        activePointerId = null;
+        rock.classList.remove("is-holding");
+        rock.classList.add("is-done");
+
+        // Round to 2 decimals so displayed, stored and shared values match
+        const final = Math.floor(elapsed * 100) / 100;
+        const finalText = final.toFixed(2);
+        timerValue.textContent = finalText;
+
+        const isNewBest = final > best;
+        if (isNewBest) {
+          best = final;
+          storage.set(BEST_KEY, finalText);
+          bestValue.textContent = finalText;
+        }
+
+        resultTime.textContent = finalText;
+        resultRank.textContent = rankFor(final);
+        resultBest.hidden = !isNewBest;
+
+        const shareText = "i held otto's rock for " + finalText +
+          " seconds. 🦦🪨 can you hold longer? $OTTR — sunday 14:00 UTC, Robinhood Chain. @Otto_HoodChain";
+        shareBtn.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText);
+
+        result.hidden = false;
+      }
+
+      function resetGame() {
+        state = "idle";
+        rock.classList.remove("is-done", "is-holding");
+        timerValue.textContent = "0.00";
+        result.hidden = true;
+        rock.focus({ preventScroll: true });
+      }
+
+      /* --- Pointer input (mouse, touch, pen) --- */
+      rock.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (state !== "idle") return;
+        e.preventDefault();
+        activePointerId = e.pointerId;
+        startHold();
+      });
+
+      function onPointerEnd(e) {
+        if (activePointerId !== null && e.pointerId !== activePointerId) return;
+        endHold();
+      }
+      rock.addEventListener("pointerup", onPointerEnd);
+      rock.addEventListener("pointercancel", onPointerEnd);
+      rock.addEventListener("pointerleave", onPointerEnd);
+      window.addEventListener("pointerup", onPointerEnd);
+
+      // Touch pointers are implicitly captured, so pointerleave may not fire
+      // while the finger slides off — check bounds manually.
+      rock.addEventListener("pointermove", function (e) {
+        if (state !== "holding" || e.pointerId !== activePointerId) return;
+        const r = rock.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+          endHold();
+        }
+      });
+
+      /* --- Keyboard input (Space while the rock is focused) --- */
+      rock.addEventListener("keydown", function (e) {
+        if (e.code === "Space" || e.key === " ") {
+          e.preventDefault();
+          if (!e.repeat) startHold();
+        }
+      });
+      rock.addEventListener("keyup", function (e) {
+        if (e.code === "Space" || e.key === " ") {
+          e.preventDefault();
+          endHold();
+        }
+      });
+      rock.addEventListener("blur", endHold);
+      // Suppress the synthetic click a button fires on Space/Enter
+      rock.addEventListener("click", function (e) { e.preventDefault(); });
+
+      /* --- Annoyance prevention --- */
+      rock.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      rock.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      rock.addEventListener("selectstart", function (e) { e.preventDefault(); });
+      rock.addEventListener("touchstart", function (e) {
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+      rock.addEventListener("touchmove", function (e) {
+        if (state === "holding" && e.cancelable) e.preventDefault();
+      }, { passive: false });
+
+      /* --- Losing the window ends the round --- */
+      window.addEventListener("blur", endHold);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) endHold();
+      });
+
+      againBtn.addEventListener("click", resetGame);
+
+      /* =========================================================
+         4. THE LAUNCH — countdown
+         ========================================================= */
+      const countdown = $("countdown");
+      const liveMsg = $("live-msg");
+      const cdDays = $("cd-days");
+      const cdHours = $("cd-hours");
+      const cdMins = $("cd-mins");
+      const cdSecs = $("cd-secs");
+      let cdTimer = 0;
+
+      function updateCountdown() {
+        const diff = LAUNCH_TIME - Date.now();
+        if (diff <= 0) {
+          countdown.hidden = true;
+          liveMsg.hidden = false;
+          clearInterval(cdTimer);
+          return;
+        }
+        const total = Math.floor(diff / 1000);
+        cdDays.textContent = pad2(Math.floor(total / 86400));
+        cdHours.textContent = pad2(Math.floor((total % 86400) / 3600));
+        cdMins.textContent = pad2(Math.floor((total % 3600) / 60));
+        cdSecs.textContent = pad2(total % 60);
+      }
+      updateCountdown();
+      cdTimer = setInterval(updateCountdown, 1000);
+
+      /* =========================================================
+         4. THE LAUNCH — contract block (conditional)
+         ========================================================= */
+      const contract = $("contract");
+      const address = String(CONTRACT_ADDRESS).trim();
+
+      if (!address) {
+        const p = document.createElement("p");
+        p.className = "contract-pending";
+        p.textContent = "Contract address: announced at launch, pinned on X.";
+        contract.appendChild(p);
+      } else {
+        const label = document.createElement("p");
+        label.className = "contract-label";
+        label.textContent = "Contract address";
+
+        const box = document.createElement("code");
+        box.className = "contract-box";
+        box.id = "contract-address";
+        box.textContent = address;
+
+        const actions = document.createElement("div");
+        actions.className = "contract-actions";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn btn-green";
+        copyBtn.textContent = "Copy";
+
+        const chart = document.createElement("a");
+        chart.className = "btn btn-outline";
+        chart.href = "https://dexscreener.com/robinhood/" + encodeURIComponent(address);
+        chart.target = "_blank";
+        chart.rel = "noopener noreferrer";
+        chart.textContent = "View chart";
+
+        actions.appendChild(copyBtn);
+        actions.appendChild(chart);
+        contract.appendChild(label);
+        contract.appendChild(box);
+        contract.appendChild(actions);
+
+        function fallbackCopy() {
+          const ta = document.createElement("textarea");
+          ta.value = address;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        function flash(text) {
+          copyBtn.textContent = text;
+          setTimeout(function () { copyBtn.textContent = "Copy"; }, 1600);
+        }
+
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(address)
+              .then(function () { flash("Copied"); })
+              .catch(function () { flash(fallbackCopy() ? "Copied" : "Copy failed"); });
+          } else {
+            flash(fallbackCopy() ? "Copied" : "Copy failed");
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
