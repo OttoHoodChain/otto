@@ -20,7 +20,7 @@ OTTO is an original character. This repository is the project's public home for 
 
 ## Launch
 
-- **When:** Sunday, November 29, 2026 — 14:00 UTC (09:00 EST / 21:00 WIB)
+- **When:** Sunday, November 29, 2026 — 14:00 UTC (09:00 EST)
 - **Where:** [Pons](https://pons.family) on Robinhood Chain, paired with ETH
 - **How:** Bonding curve first; when the curve fills (4.2 ETH), $OTTR graduates to a Uniswap v4 pool with liquidity locked permanently
 - **Supply:** 1,000,000,000 $OTTR (Pons V2 standard split — see [TOKENOMICS.md](TOKENOMICS.md))
