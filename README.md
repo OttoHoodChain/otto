@@ -29,11 +29,16 @@ OTTO is an original character. This repository is the project's public home for 
 
 ## Contract address
 
-**Not announced yet.** The contract address will only ever be posted by the official X account, pinned, at launch time:
+**$OTTR is LIVE on Robinhood Chain (launched via Pons V2).**
+
+```
+0x08745c5dde1003b3ed9edce70b83d79585141a3b
+```
 
 - X: [@Otto_HoodChain](https://x.com/Otto_HoodChain)
+- Explorer: https://robinhoodchain.blockscout.com/token/0x08745c5dde1003b3ed9edce70b83d79585141a3b
 
-Any $OTTR contract you see before that pinned post is fake. See [SECURITY.md](SECURITY.md).
+This is the only official contract address. Any other $OTTR contract is fake. See [SECURITY.md](SECURITY.md).
 
 ## Repository contents
 
